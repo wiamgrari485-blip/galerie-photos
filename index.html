@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie de photos interactive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="addTabFocus()">
+
+  <header class="site-header">
+    <h1>Galerie de photos</h1>
+    <p class="subtitle">Survolez une miniature avec la souris ou parcourez-les avec la touche Tab.</p>
+  </header>
+
+  <main class="gallery">
+    <div id="image" class="display">
+      <p id="caption" class="caption">Survolez ou sélectionnez une image ci-dessous.</p>
+    </div>
+
+    <div class="thumbnails">
+      <img class="preview" alt="Un carlin enroulé dans une couverture"
+           src="https://picsum.photos/id/1025/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+
+      <img class="preview" alt="Un jeune faon dans une forêt"
+           src="https://picsum.photos/id/1003/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+
+      <img class="preview" alt="Une rivière entre des montagnes"
+           src="https://picsum.photos/id/1015/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+
+      <img class="preview" alt="Un morse allongé sur un rocher"
+           src="https://picsum.photos/id/1084/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+
+      <img class="preview" alt="Un chiot noir qui regarde l'objectif"
+           src="https://picsum.photos/id/237/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+
+      <img class="preview" alt="Un bol de fraises fraîches"
+           src="https://picsum.photos/id/1080/600/400"
+           onmouseover="upDate(this)" onmouseleave="unDo()"
+           onfocus="upDate(this)" onblur="unDo()">
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projet final – Galerie de photos interactive et accessible</p>
+  </footer>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>

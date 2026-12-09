@@ -1,0 +1,129 @@
+/* ===== Palette neutre ===== */
+:root {
+  --bg: #f5f3ef;          /* fond crème */
+  --surface: #ffffff;     /* cartes */
+  --text: #2b2a28;        /* texte principal */
+  --muted: #6b665f;       /* texte secondaire */
+  --accent: #8a7f72;      /* taupe */
+  --accent-dark: #5e554b; /* taupe foncé (focus) */
+  --border: #e2ddd5;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(43, 42, 40, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ===== En-tête ===== */
+.site-header {
+  text-align: center;
+  padding: 48px 20px 24px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* ===== Galerie ===== */
+.gallery {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* Grande zone d'affichage */
+.display {
+  position: relative;
+  height: 460px;
+  border-radius: var(--radius);
+  background-color: #d9d3ca;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: background-image 0.3s ease;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 16px 20px;
+  background: rgba(43, 42, 40, 0.65);
+  color: #ffffff;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+/* Miniatures */
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.preview {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.preview:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Focus clavier bien visible (accessibilité) */
+.preview:focus {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 3px;
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* ===== Pied de page ===== */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Petits écrans ===== */
+@media (max-width: 600px) {
+  .display {
+    height: 280px;
+  }
+  .thumbnails {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .site-header h1 {
+    font-size: 1.7rem;
+  }
+}
